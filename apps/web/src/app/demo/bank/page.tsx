@@ -117,13 +117,16 @@ export default function BankPage() {
         <CardHeader><CardTitle className="font-semi text-lg font-bold">Parcours du dossier</CardTitle></CardHeader>
         <CardContent>
           <ol className="grid gap-2 sm:grid-cols-5">
-            {steps.map((st, i) => (
+            {steps.map((st, i) => {
+              const done = i < s.dossier || s.dossier === steps.length - 1
+              return (
               <li key={st} className="relative pt-7 text-sm">
-                <span className={cn("absolute top-[11px] right-0 left-0 hidden h-0.5 sm:block", i < s.dossier ? "bg-ic-violet" : "bg-ic-ink/15")} />
-                <span className={cn("absolute top-1 left-0 size-4 rotate-45 border-2 bg-white transition-colors duration-500", i < s.dossier ? "border-ic-violet bg-ic-violet" : i === s.dossier ? "border-ic-ink" : "border-ic-ink/25")} />
+                <span className={cn("absolute top-[11px] right-0 left-0 hidden h-0.5 sm:block", done ? "bg-ic-violet" : "bg-ic-ink/15")} />
+                <span className={cn("absolute top-1 left-0 size-4 rotate-45 border-2 bg-white transition-colors duration-500", done ? "border-ic-violet bg-ic-violet" : i === s.dossier ? "border-ic-ink" : "border-ic-ink/25")} />
                 <span className={cn(i <= s.dossier ? "font-semibold text-ic-ink" : "text-ic-muted")}>{st}</span>
               </li>
-            ))}
+              )
+            })}
           </ol>
         </CardContent>
         {s.dossier < 4 && (
